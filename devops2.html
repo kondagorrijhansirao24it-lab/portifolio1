@@ -1,133 +1,468 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My  Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Interactive Portfolio</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f2f2f2;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        header {
-            background-color: #222;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1020;
+    color: white;
+    transition: 0.3s;
+}
 
-        nav {
-            background-color: #444;
-            text-align: center;
-            padding: 15px;
-        }
+body.light {
+    background: #f4f5fb;
+    color: #151525;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 15px;
-        }
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    position: sticky;
+    top: 0;
+    background: rgba(11,16,32,0.95);
+    z-index: 100;
+}
 
-        section {
-            background-color: white;
-            margin: 20px;
-            padding: 25px;
-            border-radius: 10px;
-        }
+.light header {
+    background: rgba(255,255,255,0.95);
+}
 
-        h2 {
-            color: #0077cc;
-        }
+.logo {
+    color: #a78bfa;
+    font-size: 25px;
+    font-weight: bold;
+}
 
-        .skills span {
-            background-color: #0077cc;
-            color: white;
-            padding: 8px 15px;
-            margin: 5px;
-            display: inline-block;
-            border-radius: 5px;
-        }
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+}
 
-        footer {
-            background-color: #222;
-            color: white;
-            text-align: center;
-            padding: 15px;
-        }
-    </style>
+.light nav a {
+    color: #151525;
+}
+
+nav a:hover {
+    color: #a78bfa;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    background: #8b5cf6;
+    color: white;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: radial-gradient(circle, #292052, #0b1020 70%);
+}
+
+.light .hero {
+    background: radial-gradient(circle, #e4d9ff, #f4f5fb 70%);
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    margin: 20px;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.hero p {
+    font-size: 19px;
+    margin: 10px;
+    color: #aaa;
+}
+
+.light .hero p {
+    color: #555;
+}
+
+.hero-buttons {
+    margin-top: 25px;
+}
+
+section {
+    padding: 75px 10%;
+}
+
+.title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 35px;
+    color: #a78bfa;
+}
+
+.about {
+    text-align: center;
+    line-height: 1.8;
+    max-width: 750px;
+    margin: auto;
+}
+
+.skills, .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #171d32;
+    padding: 25px;
+    text-align: center;
+    border-radius: 14px;
+    border: 1px solid #33334f;
+    transition: 0.3s;
+}
+
+.light .card {
+    background: white;
+    border-color: #ddd;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #a78bfa;
+}
+
+.card h3 {
+    color: #a78bfa;
+    margin-bottom: 12px;
+}
+
+.card p {
+    line-height: 1.6;
+}
+
+.filters {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.filters button {
+    margin: 5px;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact input, .contact textarea {
+    width: 100%;
+    max-width: 550px;
+    display: block;
+    margin: 15px auto;
+    padding: 14px;
+    border: 1px solid #555;
+    border-radius: 8px;
+    background: #171d32;
+    color: white;
+}
+
+.light .contact input,
+.light .contact textarea {
+    background: white;
+    color: #151525;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #171d32;
+}
+
+.light footer {
+    background: #e4e5ef;
+}
+
+#top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    display: none;
+}
+
+@media(max-width:700px) {
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    nav {
+        width: 100%;
+        text-align: center;
+    }
+    nav a {
+        display: inline-block;
+        margin: 7px;
+        font-size: 13px;
+    }
+    section {
+        padding: 55px 6%;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h1>My Student Portfolio</h1>
-        <p>Welcome to My Personal Website</p>
-    </header>
+<header>
+    <div class="logo">MyPortfolio.</div>
 
     <nav>
         <a href="#home">Home</a>
         <a href="#about">About</a>
-        <a href="#education">Education</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
     </nav>
 
-    <section id="home">
-        <h2>Home</h2>
-        <h3>Hello, I'm Adarsh!</h3>
-        <p>I am a Computer Science student interested in
-        programming, web development and technology.</p>
-    </section>
+    <button onclick="toggleTheme()">☀ / ☾</button>
+</header>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>I am a passionate student who loves learning
-        new technologies and developing creative projects.</p>
-    </section>
+<!-- HOME -->
+<div class="hero" id="home">
+    <p>WELCOME TO MY PORTFOLIO</p>
 
-    <section id="education">
-        <h2>Education</h2>
-        <ul>
-            <li>B.Tech - Information Technology</li>
-            <li>ANITS</li>
-            <li>Intermediate</li>
-            <li>School Education</li>
-        </ul>
-    </section>
+    <h1>Hello, I'm <span>Adarsh</span></h1>
 
-    <section id="skills">
-        <h2>My Skills</h2>
-        <div class="skills">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-            <span>Python</span>
-            <span>Java</span>
+    <h2>I am a <span id="typing"></span></h2>
+
+    <p>Student | Programmer | Web Developer</p>
+
+    <div class="hero-buttons">
+        <a href="#projects">
+            <button>Explore My Work</button>
+        </a>
+
+        <a href="#contact">
+            <button>Contact Me</button>
+        </a>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="title">About Me</h2>
+
+    <div class="about">
+        <p>
+            Hello! I am a passionate B.Tech student interested
+            in programming, web development and new technologies.
+
+            I enjoy creating websites, learning new skills and
+            building innovative projects. My goal is to become
+            a successful software developer.
+        </p>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="title">My Skills</h2>
+
+    <div class="skills">
+        <div class="card">
+            <h3>HTML</h3>
+            <p>Web page structure</p>
         </div>
-    </section>
 
-    <section id="projects">
-        <h2>My Projects</h2>
-        <ul>
-            <li>Student Portfolio Website</li>
-            <li>Smart Quiz Generator</li>
-            <li>Expiring Pantry & Smart Recipe Manager</li>
-        </ul>
-    </section>
+        <div class="card">
+            <h3>CSS</h3>
+            <p>Website styling and design</p>
+        </div>
 
-    <section id="contact">
-        <h2>Contact Me</h2>
-        <p>Email: yourmail@gmail.com</p>
-        <p>Phone: 9876543210</p>
-        <p>Location: India</p>
-    </section>
+        <div class="card">
+            <h3>JavaScript</h3>
+            <p>Interactive websites</p>
+        </div>
 
-    <footer>
-        <p>© 2026 My Student Portfolio</p>
-    </footer>
+        <div class="card">
+            <h3>Python</h3>
+            <p>Programming and logic</p>
+        </div>
+
+        <div class="card">
+            <h3>Java</h3>
+            <p>Application development</p>
+        </div>
+
+        <div class="card">
+            <h3>GitHub</h3>
+            <p>Version control</p>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="title">My Projects</h2>
+
+    <div class="filters">
+        <button onclick="filterProjects('all')">All</button>
+        <button onclick="filterProjects('web')">Web</button>
+        <button onclick="filterProjects('ai')">AI</button>
+    </div>
+
+    <div class="projects">
+
+        <div class="card project" data-type="web">
+            <h3>Student Portfolio</h3>
+            <p>Personal portfolio website using HTML, CSS and JS.</p>
+        </div>
+
+        <div class="card project" data-type="ai">
+            <h3>Smart Quiz Generator</h3>
+            <p>An AI-based application for generating quizzes.</p>
+        </div>
+
+        <div class="card project" data-type="web">
+            <h3>Travel Portal</h3>
+            <p>A website for booking travel packages and hotels.</p>
+        </div>
+
+        <div class="card project" data-type="ai">
+            <h3>Smart Recipe Manager</h3>
+            <p>Smart application for managing food expiry and recipes.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2 class="title">Contact Me</h2>
+
+    <div class="contact">
+        <form onsubmit="sendMessage(event)">
+            <input type="text" id="name"
+                placeholder="Your Name" required>
+
+            <input type="email" id="email"
+                placeholder="Your Email" required>
+
+            <textarea id="message" rows="5"
+                placeholder="Your Message" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+        <p id="result"></p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 My Portfolio | Designed by Me</p>
+    <p>Thank you for visiting!</p>
+</footer>
+
+<button id="top" onclick="window.scrollTo(0,0)">↑</button>
+
+<script>
+
+// Typing animation
+let words = ["Student", "Developer", "Programmer"];
+let i = 0;
+let j = 0;
+let deleting = false;
+
+function typeEffect() {
+    let word = words[i];
+
+    document.getElementById("typing").textContent =
+        word.substring(0, j);
+
+    if (!deleting && j < word.length) {
+        j++;
+    } else if (deleting && j > 0) {
+        j--;
+    } else if (!deleting) {
+        deleting = true;
+        setTimeout(typeEffect, 900);
+        return;
+    } else {
+        deleting = false;
+        i = (i + 1) % words.length;
+    }
+
+    setTimeout(typeEffect, deleting ? 70 : 130);
+}
+
+typeEffect();
+
+// Dark and light mode
+function toggleTheme() {
+    document.body.classList.toggle("light");
+}
+
+// Project filtering
+function filterProjects(type) {
+    let projects = document.querySelectorAll(".project");
+
+    projects.forEach(project => {
+        if (type === "all" || project.dataset.type === type) {
+            project.style.display = "block";
+        } else {
+            project.style.display = "none";
+        }
+    });
+}
+
+// Contact form
+function sendMessage(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let message = document.getElementById("message").value;
+
+    let subject = encodeURIComponent("Portfolio Contact");
+    let body = encodeURIComponent(
+        "Name: " + name +
+        "\nEmail: " + email +
+        "\nMessage: " + message
+    );
+
+    document.getElementById("result").textContent =
+        "Opening your email application...";
+
+    window.location.href =
+        "mailto:yourmail@gmail.com?subject=" +
+        subject + "&body=" + body;
+}
+
+// Scroll to top button
+window.onscroll = function() {
+    document.getElementById("top").style.display =
+        window.scrollY > 300 ? "block" : "none";
+};
+
+</script>
 
 </body>
 </html>
